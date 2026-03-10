@@ -2,6 +2,10 @@
 
 A mobile-first platform that connects students, parents, and mentors through structured lessons and learning sessions. This is a technical assignment built with React Native and Expo.
 
+## Demo Video
+
+[Watch the Demo Video](https://drive.google.com/file/d/1iHIOb875xOioqMdkF4SAZAI4R1qdhTgY/view)
+
 ## Technical Stack
 
 - React Native
