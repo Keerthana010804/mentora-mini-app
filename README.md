@@ -1,50 +1,170 @@
-# Welcome to your Expo app 👋
+# Mentora Mini App
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A mobile-first platform that connects students, parents, and mentors through structured lessons and learning sessions. This is a technical assignment built with React Native and Expo.
 
-## Get started
+## Technical Stack
 
-1. Install dependencies
+- React Native
+- Expo
+- TypeScript
+- Expo Router (Navigation)
+- React Context (State Management)
+- Mock API (Local Data)
 
-   ```bash
-   npm install
-   ```
+## Features
 
-2. Start the app
+### Authentication
 
-   ```bash
-   npx expo start
-   ```
+- Login screen with Email/Phone and Password
+- Role-based login for:
+  - Parent
+  - Student
+  - Mentor
+- Users are automatically redirected to their respective dashboards after login.
 
-In the output, you'll find options to open the app in a
+### Parent Dashboard
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+- View list of assigned students
+- Create new students with detailed information
+- Access lessons and sessions for each student
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+### Student Dashboard
 
-## Get a fresh project
+- View available lessons
+- Access session inside each lesson
+- View session details and summaries
 
-When you're ready, run:
+### Mentor Dashboard
 
-```bash
-npm run reset-project
+- View assigned students
+- Access all lessons and sessions
+
+### Lessons & Sessions
+
+- Browse lessons by subject (Mathematics, Physics, English)
+- View session details with topics and dates
+- Lessons → Sessions → Session Detail
+
+## Project Structure
+
+```
+mentora-mini-app/
+├── app/                    # Expo Router pages
+│   ├── login.tsx          # Login screen
+│   ├── parent.tsx         # Parent dashboard
+│   ├── student.tsx        # Student dashboard
+│   ├── mentor.tsx         # Mentor dashboard
+│   ├── create-student.tsx # Create student form
+│   ├── lessons/[id].tsx   # Lessons list
+│   ├── sessions/[lessonId].tsx # Sessions list
+│   ├── sessions/detail/[id].tsx # Session detail
+│   └── _layout.tsx        # Root layout with auth logic
+├── components/
+│   └── ui/                # Reusable UI components
+│       ├── Button.tsx     # Custom button component
+│       ├── Input.tsx      # Custom input component
+│       ├── Card.tsx       # Card component
+│       └── ListItem.tsx   # List item component
+├── context/
+│   └── AuthContext.tsx    # Authentication context
+├── services/
+│   └── api.ts             # Mock API service
+└── types/
+    └── index.ts           # TypeScript type definitions
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+## Getting Started
 
-## Learn more
+### Prerequisites
 
-To learn more about developing your project with Expo, look at the following resources:
+- Node.js (version 18 or higher)
+- npm or yarn
+- Expo CLI (optional)
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+### Installation
 
-## Join the community
+1. Clone the repository
 
-Join our community of developers creating universal apps.
+2. Install dependencies:
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+```bash
+npm install
+```
+
+3. Start the development server:
+
+```bash
+npm start
+```
+
+4. Run on your preferred platform:
+
+```bash
+# Android emulator
+npm run android
+
+# iOS simulator
+npm run ios
+
+# web browser
+npm run web
+```
+
+## Running on a Physical Device (Expo Go)
+
+1. Start the development server:
+
+```bash
+npm start
+```
+
+2. Install Expo Go from the Google Play Store or App Store.
+3. Scan the QR code shown in the terminal or Expo DevTools.
+4. The Mentora Mini App will open on your mobile device.
+
+## Mock Users
+
+For testing purposes, use these credentials:
+
+### Parent Account
+
+- **Email**: parent@gmail.com
+- **Password**: Any password
+
+### Student Account
+
+- **Email**: student@gmail.com
+- **Password**: Any password
+
+### Mentor Account
+
+- **Email**: mentor@gmail.com
+- **Password**: Any password
+
+## Assumptions Made
+
+1. **Authentication**: Mock authentication is used instead of real API calls
+2. **Data Storage**: All data is mocked in memory for demonstration
+3. **Date Format**: Dates are stored in YYYY-MM-DD format
+4. **Email Validation**: Basic email validation is implemented
+5. **Navigation**: File-based routing with Expo Router
+
+## Future Enhancements
+
+- Real API integration
+- Secure authentication with JWT
+- Data persistence with local storage
+- Offline support
+- Push notifications
+- Advanced filtering and search
+- Real-time chat between mentors and students
+
+## Demo Video
+
+The demo video includes:
+
+1. Login process with different user roles
+2. Role-based navigation to appropriate dashboards
+3. Creating a new student (Parent role)
+4. Lessons → Sessions flow navigation
+5. Session detail viewing
